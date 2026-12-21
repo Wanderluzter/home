@@ -17,6 +17,8 @@ App de gestão da casa para uma família (pessoas e pets). Tudo num lugar só: q
 ## Arquivos
 
 - `hearth-app.jsx`: o app inteiro, um componente React (`HearthApp`) como export padrão
+- `index.html`, `src/main.jsx`, `src/storage.js`, `src/index.css`: a casca Vite que renderiza o app fora do Claude
+- `vite.config.js`, `vercel.json`, `package.json`: build e publicação
 - `README.md`: este arquivo
 
 ## Como rodar
@@ -25,7 +27,21 @@ App de gestão da casa para uma família (pessoas e pets). Tudo num lugar só: q
 
 Cole o conteúdo de `hearth-app.jsx` em um artifact React. O app usa `window.storage` para guardar os dados e chama a API do Claude sem chave, as duas coisas disponíveis lá.
 
-### Fora do Claude
+### Na Vercel ou no seu computador
+
+O repositório já tem o projeto Vite pronto (`index.html`, `src/`, `vite.config.js`, `vercel.json`):
+
+```
+npm install
+npm run dev      # abre em http://localhost:5173
+npm run build    # gera a pasta dist, que é o que a Vercel publica
+```
+
+Na Vercel, o `vercel.json` já diz o framework (Vite), o comando de build e a pasta `dist`. Os dados ficam no localStorage do navegador de quem abre, então cada visitante vê a casa de exemplo e mexe só na sua cópia.
+
+O Butler e a leitura de contas por foto não funcionam aqui, porque chamam a API do Claude direto do navegador sem chave (veja o passo 5 abaixo).
+
+### Fora do Claude, montando do zero
 
 O app depende de React, Tailwind e `lucide-react`, e de duas peças que só existem dentro do Claude. Você precisa fornecê-las:
 
